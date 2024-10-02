@@ -1,36 +1,17 @@
-# Test
+# MoneyGate
+- 기획서
+
+# 개발 규칙
+- Convention
+- Git Branch Strategy
+
+<details>
+
+# 구조
 - test
-- test
+</details>
 
-# Test2
-- othertest
-- othertest
-- othertest
-- othertest
-- othertest
-- othertest
-- othertest
-- othertest
-- othertest
-- othertest
-- othertest
-- othertest
-- othertest
-- othertest
-- othertest
-- othertest
-
-# Test3
-- othertest
-- othertest
-- othertest
-- othertest
-- othertest
-- othertest
-- othertest
-- othertest
-
-## 접기 시작
+
 
 <details>
 <summary>접기/펼치기</summary>
