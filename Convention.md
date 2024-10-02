@@ -1,6 +1,6 @@
 # Package Structure
 ```markdown
-- 도메인명(domain)/
+- 도메인명/
    - domain/
      - entity/
      - vo/
