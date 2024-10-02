@@ -5,9 +5,8 @@
 - Convention
 - Git Branch Strategy
 
-# 구조
 <details>
-<summary>구조</summary>
+<summary><h1>구조</h1></summary>
 
 - test
 </details>
