@@ -12,9 +12,15 @@
 - [유스케이스 다이어그램](https://github.com/f-lab-edu/money-gate/wiki/%EC%9C%A0%EC%8A%A4%EC%BC%80%EC%9D%B4%EC%8A%A4-%EB%8B%A4%EC%9D%B4%EC%96%B4%EA%B7%B8%EB%9E%A8)
 - [클래스 다이어그램](https://github.com/f-lab-edu/money-gate/wiki/%ED%81%B4%EB%9E%98%EC%8A%A4-%EB%8B%A4%EC%9D%B4%EC%96%B4%EA%B7%B8%EB%9E%A8)
 - [객체 다이어그램](https://github.com/f-lab-edu/money-gate/wiki/%EA%B0%9D%EC%B2%B4-%EB%8B%A4%EC%9D%B4%EC%96%B4%EA%B7%B8%EB%9E%A8)
+- [일급컬렉션사용]()
+- [예외규칙]()
+- [Validator]()
+- [Jdbc Converter]()
+- [Json Mapper]()
 
 # Infra 설계
-- Infra
+- Tomcat
+- DB(MySQL)
 
 # 테스트
 - testfixture
