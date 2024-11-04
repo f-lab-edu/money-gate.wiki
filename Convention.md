@@ -7,6 +7,9 @@
      - vo/
      - service/
      - exception/ 
+     - dto/
+      - request/
+      - response/
    - controller/
    - repository/
 - configuration/
