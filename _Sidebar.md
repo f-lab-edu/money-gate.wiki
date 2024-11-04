@@ -16,6 +16,8 @@
 <details>
 <summary><h1>API 명세서</h1></summary>  
 
-- [Chart](https://github.com/f-lab-edu/money-gate/wiki/Chart-API)
-- [NewsFeed](https://github.com/f-lab-edu/money-gate/wiki/NewsFeed-API)
+- [경제지표 Chart 조회](https://github.com/f-lab-edu/money-gate/wiki/Chart-API)
+- [NewsFeed CRUD](https://github.com/f-lab-edu/money-gate/wiki/NewsFeed-API)
+- [NewsFeed Like CRUD]()
+- [Comment CRUD]()
 </details>
