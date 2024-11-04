@@ -17,7 +17,7 @@
 - common/
 
 ```
-패키지 구조는 계층형 구조(Layered Architecture), 도메인 모델 중심 구조(Domain-Driven Design, DDD), 기능 중심 구조(Feature-based Architecture), 헥사고날 아키텍처(Hexagonal Architecture) 등이 있습니다.  
+패키지 구조는 계층형 구조(Layered Architecture), _**도메인 모델 중심 구조(Domain-Driven Design, DDD)**_, 기능 중심 구조(Feature-based Architecture), 헥사고날 아키텍처(Hexagonal Architecture) 등이 있습니다.  
 이중에서 도메인 모델 중심 구조를 채택했습니다.  
 ## 채택 사유  
 ### 1. 계층형 구조의 단점 보완
