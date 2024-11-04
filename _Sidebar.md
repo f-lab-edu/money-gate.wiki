@@ -19,5 +19,5 @@
 - [경제지표 Chart 조회 API](https://github.com/f-lab-edu/money-gate/wiki/Chart-API)
 - [NewsFeed API](https://github.com/f-lab-edu/money-gate/wiki/NewsFeed-API)
 - [NewsFeed Like API](https://github.com/f-lab-edu/money-gate/wiki/NesFeedLike-API)
-- [Comment API]()
+- [Comment API](https://github.com/f-lab-edu/money-gate/wiki/Comment-API)
 </details>
