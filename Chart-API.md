@@ -1,4 +1,3 @@
-# Chart
 ### 경제 지표 조회(인플레이션, 선행지표)  
 ## Request  
 `GET /chart/{chartName}`
