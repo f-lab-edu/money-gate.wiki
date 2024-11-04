@@ -5,7 +5,7 @@
 - [화면 정의서](https://github.com/f-lab-edu/money-gate/wiki/%ED%99%94%EB%A9%B4-%EC%A0%95%EC%9D%98%EC%84%9C)
 
 # 개발 규칙
-- Convention
+- [Convention](https://github.com/f-lab-edu/money-gate/wiki/Convention)
 - [Git Branch Strategy](https://github.com/f-lab-edu/money-gate/wiki/Git-Branch-Strategy)
 
 # 개발 사항
