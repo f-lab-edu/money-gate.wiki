@@ -1,4 +1,4 @@
-# Package Structure
+# Package Structure(도메인 모델 중심 구조)
 ```markdown
 - 도메인명/
    - application/
