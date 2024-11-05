@@ -17,7 +17,7 @@
 - [Validator]
 - [Jdbc Converter]
 - [Json Mapper]
-- [Offset 페이지네이션]
+- [Offset 페이징]
 
 # Infra 설계
 - Tomcat
