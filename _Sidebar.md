@@ -29,6 +29,9 @@
 # 배포 설계
 - [NaverCloud 배포 설계](https://github.com/f-lab-edu/money-gate/wiki/Naver-Cloud-%EB%B0%B0%ED%8F%AC-%EC%84%A4%EA%B3%84)
 
+# 에러사항 핸들링
+- [이것저것 추가예정]
+
 <details>
 <summary><h1>API 명세서</h1></summary>  
 
