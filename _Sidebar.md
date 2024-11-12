@@ -16,7 +16,7 @@
 - [예외규칙](https://github.com/f-lab-edu/money-gate/wiki/%EC%98%88%EC%99%B8%EA%B7%9C%EC%B9%99)
 - [Validator](https://github.com/f-lab-edu/money-gate/wiki/Validator)
 - [Jdbc Converter](https://github.com/f-lab-edu/money-gate/wiki/Jdbc-Converter)
-- [Json Mapper]
+- [Json Mapper](https://github.com/f-lab-edu/money-gate/wiki/Json-Mapper)
 - [Offset 페이징]
 
 # Infra 설계
