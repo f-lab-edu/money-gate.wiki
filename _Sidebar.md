@@ -17,7 +17,7 @@
 - [Validator](https://github.com/f-lab-edu/money-gate/wiki/Validator)
 - [Jdbc Converter](https://github.com/f-lab-edu/money-gate/wiki/Jdbc-Converter)
 - [Json Mapper](https://github.com/f-lab-edu/money-gate/wiki/Json-Mapper)
-- [Offset 페이징]
+- [No Offset 페이징](https://github.com/f-lab-edu/money-gate/wiki/No-Offset-Page)
 
 # Infra 설계
 - Tomcat
