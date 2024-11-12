@@ -15,7 +15,7 @@
 - [일급 컬렉션으로 Role 관리](https://github.com/f-lab-edu/money-gate/wiki/%EC%9D%BC%EA%B8%89-%EC%BB%AC%EB%A0%89%EC%85%98%EC%9C%BC%EB%A1%9C-Role-%EA%B4%80%EB%A6%AC-%EB%B0%8F-JSON-%EC%A0%80%EC%9E%A5-%EC%A0%81%EC%9A%A9)
 - [예외규칙](https://github.com/f-lab-edu/money-gate/wiki/%EC%98%88%EC%99%B8%EA%B7%9C%EC%B9%99)
 - [Validator](https://github.com/f-lab-edu/money-gate/wiki/Validator)
-- [Jdbc Converter]
+- [Jdbc Converter](https://github.com/f-lab-edu/money-gate/wiki/Jdbc-Converter)
 - [Json Mapper]
 - [Offset 페이징]
 
