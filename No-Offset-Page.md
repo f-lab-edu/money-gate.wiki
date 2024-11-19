@@ -24,5 +24,3 @@ No Offset 기법에서는 OFFSET을 사용하지 않고, WHERE 절에서 인덱�
     @Query("SELECT * FROM news_feed WHERE status = :status AND news_feed_id < :id ORDER BY id DESC LIMIT :size")
     List<NewsFeed> findAllByStatusOrderIdDesc(String status, Long id, int size);
 ```
-
-[향로님 블로그 참조](https://jojoldu.tistory.com/528)
