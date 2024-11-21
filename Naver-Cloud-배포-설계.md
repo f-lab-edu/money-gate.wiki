@@ -31,6 +31,24 @@ IP address range | IP size | 서브넷 마스크
 - 특징: 인터넷 게이트웨이를 통한 외부 통신이 차단되어 보안이 강화됨.
 ### Public Subnet
 - 목적: 외부에서 접근이 필요한 서비스 배치.
-- 배치 대상: Jenkins, Pinpoint, Grafana 서버.
+- 배치 대상: Jenkins, Pinpoint, Grafana 서버, Bastion 서버.
 - 특징: Access Control Group(ACG)을 활용해 등록된 IP에서만 접근 가능하도록 제어. 허용되지 않은 IP의 접속은 차단하여 보안 유지.
 
+# 3. Nat Gateway
+Private Subnet에 배치된 인스턴스가 외부 인터넷에 접근할 수 있도록 해줍니다.
+- 목적 : AutoScaling으로 배포된 인스턴스는 python을 비롯한 Deploy Agent를 다운받아야 합니다.  
+
+# 4. Jenkins  
+Jenkins는 CI/CD 서버로서, 프로젝트의 빌드와 배포를 자동화합니다. 아래는 Jenkins를 활용한 CI/CD 프로세스의 주요 단계입니다.  
+1. **CI Job (Continuous Integration)**  
+애플리케이션 코드를 빌드하고 테스트를 수행합니다.  
+빌드가 완료되면 애플리케이션의 실행 파일(.jar)을 zip 파일로 압축합니다.  
+생성된 zip 파일을 Object Storage에 업로드하여 저장합니다.  
+2. **CD Job (Continuous Deployment)**  
+Blue-Green 전략으로 배포를 진행합니다.  
+Object Storage에 업로드된 zip 파일을 다운로드하여 새로운 인스턴스에 배포합니다.  
+새로운 Auto Scaling Group(ASG)을 생성하고, 애플리케이션을 배포합니다.  
+배포가 완료되면 기존 Auto Scaling Group을 새로운 그룹으로 교체합니다.  
+3. **ALB 업데이트**  
+배포가 완료되면 Application Load Balancer(ALB)의 대상 그룹(Target Group)을 새로운 Auto Scaling Group으로 업데이트합니다.  
+이 과정으로 무중단 배포가 가능합니다.  
