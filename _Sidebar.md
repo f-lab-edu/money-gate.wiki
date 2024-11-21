@@ -25,7 +25,7 @@
 
 # 테스트
 - [testCoverage](https://github.com/f-lab-edu/money-gate/wiki/TestCoverage)
-- [h2 DB 설정]
+- [h2 DB 설정](https://github.com/f-lab-edu/money-gate/wiki/Test-H2-DB-%EC%84%A4%EC%A0%95)
 - [testfixture](https://github.com/f-lab-edu/money-gate/wiki/TestFixture)
 
 # 배포 설계
