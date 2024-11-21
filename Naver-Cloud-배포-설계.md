@@ -37,6 +37,7 @@ IP address range | IP size | 서브넷 마스크
 # 3. Nat Gateway
 Private Subnet에 배치된 인스턴스가 외부 인터넷에 접근할 수 있도록 해줍니다.
 - 목적 : AutoScaling으로 배포된 인스턴스는 python을 비롯한 Deploy Agent를 다운받아야 합니다.  
+cf) Deploy Agent는 Source Deploy를 통해서 인스턴스가 배포될 때 꼭 필요한 컴포넌트 입니다.
 
 # 4. Jenkins  
 Jenkins는 CI/CD 서버로서, 프로젝트의 빌드와 배포를 자동화합니다. 아래는 Jenkins를 활용한 CI/CD 프로세스의 주요 단계입니다.  
