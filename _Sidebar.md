@@ -20,7 +20,7 @@
 - [No Offset 페이징](https://github.com/f-lab-edu/money-gate/wiki/No-Offset-Page)
 
 # Infra 설계
-- Tomcat
+- [Tomcat](https://github.com/f-lab-edu/money-gate/wiki/Tomcat)
 - DB(MySQL)
 
 # 테스트
