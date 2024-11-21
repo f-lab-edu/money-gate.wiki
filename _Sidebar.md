@@ -24,6 +24,8 @@
 - [DB(MySQL)](https://github.com/f-lab-edu/money-gate/wiki/DB(MySQL))
 
 # 테스트
+- [testCoverage]
+- [h2 DB 설정]
 - [testfixture](https://github.com/f-lab-edu/money-gate/wiki/TestFixture)
 
 # 배포 설계
