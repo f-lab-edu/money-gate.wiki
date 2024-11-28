@@ -42,7 +42,7 @@ T7 | 2Core 8GB RAM | 300 | 361ms |
 
 
 <details>
-<summary>상세 결과</summary>
+<summary> <h2>상세 결과</h2> </summary>
 
 Spec : 2Core 4GB Ram   
 MaxThread : 150  
