@@ -100,7 +100,7 @@ MaxThread : 300
 
 </details>
 
-## 결과  
+## 결정  
 각 인스턴스 스펙별로 테스트한 결과 아래와 같은 스레드 개수가 최적임을 찾았습니다.  
 **2Core 4GB Ram -> 200 thread**  
 **2Core 8GB Ram -> 250 thread**  
