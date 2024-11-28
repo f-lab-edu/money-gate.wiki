@@ -10,17 +10,6 @@ CPU와 메모리 자원이 제한적이기 때문에, maxThreads 값을 적절�
 - 메모리 효율성:  
 각 스레드가 메모리를 사용하므로, 설정값이 지나치게 크면 메모리 부족이 발생할 수 있습니다.
 
-## 설정값
-2-Core CPU, 4GB RAM 기준으로 설정한 톰캣 스레드 설정값입니다.  
-```
-server:
-  port: 8080
-  tomcat:
-    threads:
-      max: 200
-    accept-count: 50
-```
-
 ## JMeter 활용한 테스트과정
 - 동시 요청 수가 150, 200, 250개의 스레드 사용 케이스를 테스트.
 - CPU 스펙 : 2Core 4GB Ram, 2Core 8GB Ram 
@@ -104,4 +93,17 @@ MaxThread : 300
 각 인스턴스 스펙별로 테스트한 결과 아래와 같은 스레드 개수가 최적임을 찾았습니다.  
 **2Core 4GB Ram -> 200 thread**  
 **2Core 8GB Ram -> 250 thread**  
+
+**설정**  
+2-Core CPU, 4GB RAM 기준으로 설정.    
+[부하테스트](https://github.com/f-lab-edu/money-gate/wiki/%EB%B6%80%ED%95%98%ED%85%8C%EC%8A%A4%ED%8A%B8)에 따라서 2Core 4GB Ram을 사용하기로 합니다.
+```
+server:
+  port: 8080
+  tomcat:
+    threads:
+      max: 200
+    accept-count: 50
+```
+
 
