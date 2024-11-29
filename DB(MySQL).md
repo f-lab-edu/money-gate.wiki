@@ -33,8 +33,8 @@ Connection의 수는 절차지향식 실행이 성능이 더 좋으므로 필요
 `PoolSize = Tn x (Cm - 1) + 1`
 
 그러므로 현재 인프라에서 사용할 2Core 인스턴스에 대한 커넥션풀사이즈는 다음과 같습니다.  
-Tn = 2 thread
-Cm = 한 작업에 최대 3개의 트랜잭션이 동시 발생
-PoolSize = 5
+`Tn = 2 thread`  
+`Cm = 한 작업에 최대 3개의 트랜잭션이 동시 발생`  
+`PoolSize = 5`  
 
 5개의 Connection을 운영하도록 합니다.
