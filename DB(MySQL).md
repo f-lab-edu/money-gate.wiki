@@ -22,19 +22,42 @@
 만약 트래픽이 높아진 경우 `idle-timeout < max-lifetime`전략을 적용하여 유휴 상태의 커넥션을 최소화하고, 건강한 커넥션을 유지하여 커넥션 풀의 안정성을 높입니다.  
 
 ## 적정 `maximum-pool-size` 설정
-공식 HicariCP 문서에 따르면 `minimumIdle`을 정하지 않으면 `maximumPoolSize`를 따릅니다. 안정적인 connection을 위해 maximumPollSize만 설정하라는 설명도 있어 `maximumPoolSize`만 설정하기로 합니다.
 
-[HicariCP maximumPoolSize 설정 설명](https://github.com/brettwooldridge/HikariCP?tab=readme-ov-file#frequently-used:~:text=%F0%9F%94%A2-,maximumPoolSize,-This%20property%20controls)
+### 1. 설정 기준: HikariCP의 `maximumPoolSize`
+HikariCP 공식 문서에 따르면, `minimumIdle` 값을 설정하지 않으면 자동으로 `maximumPoolSize` 값을 따릅니다.  
+이로 인해 **안정적인 Connection 관리**를 위해 `maximumPoolSize`만 설정하는 것을 권장합니다.  
+🔗 [HikariCP의 `maximumPoolSize` 설명](https://github.com/brettwooldridge/HikariCP?tab=readme-ov-file#frequently-used:~:text=%F0%9F%94%A2-,maximumPoolSize,-This%20property%20controls)
 
-Connection의 수는 절차지향식 실행이 성능이 더 좋으므로 필요한 성능을 초과한 `maximumPoolSize`를 설정하면 대기열 작업에 대한 컨텍스트 스위칭과정으로 성능이 저하 될 수 있습니다.  
-[풀사이즈를 적정량으로 줄이는게 좋다는 문서 내용](https://github.com/brettwooldridge/HikariCP/wiki/About-Pool-Sizing)  
+---
 
-데드락을 발생시키지 않는 커넥션수를 구하는 공식은 아래와 같습니다.  
-`PoolSize = Tn x (Cm - 1) + 1`
+### 2. 풀 사이즈가 과도하게 클 때의 문제점
+풀 사이즈를 필요 이상으로 크게 설정하면, 다음과 같은 문제가 발생할 수 있습니다:
+- **대기열 작업으로 인한 성능 저하**  
+  - Connection Pool이 과도하게 크면, 대기열에서 발생하는 컨텍스트 스위칭 때문에 오히려 성능이 저하될 수 있습니다.  
+🔗 [적정한 풀 크기를 유지해야 한다는 HikariCP 문서](https://github.com/brettwooldridge/HikariCP/wiki/About-Pool-Sizing)
 
-그러므로 현재 인프라에서 사용할 2Core 인스턴스에 대한 커넥션풀사이즈는 다음과 같습니다.  
-`Tn = 2 thread`  
-`Cm = 한 작업에 최대 3개의 트랜잭션이 동시 발생`  
-`PoolSize = 5`  
+---
 
-5개의 Connection을 운영하도록 합니다.
+### 3. 적정 `maximumPoolSize` 계산 공식
+**데드락(deadlock)을 방지하는 커넥션 수 계산 공식**은 다음과 같습니다:  
+`PoolSize = Tn × (Cm - 1) + 1`  
+- **Tn**: 애플리케이션의 최대 스레드 수 (톰캣 기준: `200 threads`)  
+- **Cm**: 하나의 작업에서 동시에 발생하는 최대 Connection 수 (예: AutoIncrement 확인 + 트랜잭션 처리: `2 connections`)  
+
+---
+
+### 4. 실제 인프라에서의 예시
+현재 인프라는 다음과 같습니다:
+- **톰캣 스레드 수(Tn)**: 200  
+- **작업 당 최대 동시 커넥션(Cm)**: 2  
+
+따라서 계산 결과:
+`PoolSize = 200 × (2 - 1) + 1 = 201`  
+이 값은 데드락을 피하면서 최소한의 커넥션으로 안정적으로 동작할 수 있는 풀 사이즈입니다.  
+
+---
+
+### 5. 결론
+**권장 설정**: `maximumPoolSize=201`  
+- 과도한 풀 사이즈로 인한 성능 저하를 방지하면서도 데드락 위험 없이 안정적으로 동작할 수 있는 최소한의 커넥션 수입니다.
+
