@@ -34,7 +34,7 @@ HikariCP 공식 문서에 따르면, `minimumIdle` 값을 설정하지 않으면
 풀 사이즈를 필요 이상으로 크게 설정하면, 다음과 같은 문제가 발생할 수 있습니다:
 - **대기열 작업으로 인한 성능 저하**  
   - Connection Pool이 과도하게 크면, DB리소스를 소모하여 다른 인스턴스에서 커넥션을 얻지 못할 수 있습니다.  
-  - 너무 적다면 커넥션을 얻지못한 스레드들이 대기열에서 기다려야 합니다.
+  - 너무 적다면 커넥션을 얻지못한 스레드들이 대기열에서 기다려야 합니다.  
 🔗 [적정한 풀 크기를 유지해야 한다는 HikariCP 문서](https://github.com/brettwooldridge/HikariCP/wiki/About-Pool-Sizing)
 
 ---
@@ -54,11 +54,75 @@ HikariCP 공식 문서에 따르면, `minimumIdle` 값을 설정하지 않으면
 
 따라서 계산 결과:
 `PoolSize = 200 × (2 - 1) + 1 = 201`  
-이 값은 데드락을 피하면서 최소한의 커넥션으로 안정적으로 동작할 수 있는 풀 사이즈입니다.  
+이 값은 데드락을 피하면서 최소한의 커넥션 풀 사이즈입니다.  
+
+cf) 우아한 기술 블로그에서 서술한 내용.  
+https://techblog.woowahan.com/2663/  
+최소 풀사이즈가 아닌 안정적인 풀사이즈에 대한 연구를 진행하셔서  
+`PoolSize = Tn × (Cm - 1) + Tn/2`  
+의 공식을 제안하였습니다.  
+
+이에 실험을 해봤습니다.  
+
+## 실험
+**공통조건**  
+- Instance Spec : 2Core CPU 4GB Ram   
+- Count : 1  
+- Tomcat Thread : 200  
+- DB의 최대 PoolSize : 3000  
+- 시나리오 : 800명의 유저가 동시에 뉴스피드를 60회연속 요청.  
+
+테스트 ID | 인스턴스 스펙 | MaxiumPoolSize | Average Latency | 95% Latency | 최대 Latency | 비고
+-- | -- | -- | -- | -- | -- | --
+T1 | 2Core 4GB RAM | 10 | 338ms | 541ms | 92272ms |
+T2 | 2Core 4GB RAM | 100 | 227ms | 344ms | 72238ms |
+T3 | 2Core 8GB RAM | 150 | 251ms | 262ms | 7629ms |
+T4 | 2Core 8GB RAM | 201 | 218ms | 243ms | 61748ms |
+T5 | 2Core 8GB RAM | 250 | 253ms | 234ms | 74620ms |
+T6 | 2Core 8GB RAM | 300 | 218ms | 265ms | 75062ms |
+T7 | 2Core 8GB RAM | 350 | 214ms | 244ms | 75005ms |
+
+<details>
+<summary> <h2>상세 결과</h2> </summary>
+
+MaximumPoolSize : 10  
+![image](https://github.com/user-attachments/assets/5fd71cbb-efa9-4a00-a090-3cfd6ccb9800)
+
+---
+
+MaximumPoolSize : 100  
+![image](https://github.com/user-attachments/assets/981125cb-00f0-4f36-a736-677110408e80)
+
+---
+
+MaximumPoolSize : 150
+![image](https://github.com/user-attachments/assets/41e8d4b8-f55b-449b-bdff-75978fa537cb)
+
+---
+
+MaximumPoolSize : 201
+![image](https://github.com/user-attachments/assets/ba4d6c5f-bfac-48ef-9ce2-ee824947e81b)
+
+---
+
+MaximumPoolSize : 250
+![image](https://github.com/user-attachments/assets/92f2436b-170b-4a12-9d8b-1cb5d94bd6da)
+
+---
+
+MaximumPoolSize : 300
+![image](https://github.com/user-attachments/assets/6868a027-0553-4ee5-8e46-f167a4ba3eff)
+
+---
+
+MaximumPoolSize : 350
+![image](https://github.com/user-attachments/assets/5e384652-f732-4774-ab1d-edf624121931)
+
+
+</details>
 
 ---
 
 ### 5. 결론
-**권장 설정**: `maximumPoolSize=201`  
-- 과도한 풀 사이즈로 인한 성능 저하를 방지하면서도 데드락 위험 없이 안정적으로 동작할 수 있는 최소한의 커넥션 수입니다.
-
+`maximumPoolSize=201`  
+- 과도한 풀 사이즈로 인한 성능 저하를 방지하면서도 데드락 위험 없이 안정적으로 동작할 수 있는 최소한의 커넥션 수는 201개 입니다. 100개 이상의 커넥션 풀이 존재하는 경우부터 유의미한 차이가 발생한 것은 없습니다. 하지만 안정적인 성능을 보장하기 위해서 201개의 커넥션풀사이즈를 선택하도록 합니다.
