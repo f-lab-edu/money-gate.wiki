@@ -33,7 +33,8 @@ HikariCP 공식 문서에 따르면, `minimumIdle` 값을 설정하지 않으면
 ### 2. 풀 사이즈가 과도하게 클 때의 문제점
 풀 사이즈를 필요 이상으로 크게 설정하면, 다음과 같은 문제가 발생할 수 있습니다:
 - **대기열 작업으로 인한 성능 저하**  
-  - Connection Pool이 과도하게 크면, 대기열에서 발생하는 컨텍스트 스위칭 때문에 오히려 성능이 저하될 수 있습니다.  
+  - Connection Pool이 과도하게 크면, DB리소스를 소모하여 다른 인스턴스에서 커넥션을 얻지 못할 수 있습니다.  
+  - 너무 적다면 커넥션을 얻지못한 스레드들이 대기열에서 기다려야 합니다.
 🔗 [적정한 풀 크기를 유지해야 한다는 HikariCP 문서](https://github.com/brettwooldridge/HikariCP/wiki/About-Pool-Sizing)
 
 ---
