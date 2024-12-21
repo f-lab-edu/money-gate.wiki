@@ -32,8 +32,8 @@
 # 배포 설계
 - [NaverCloud 배포 설계](https://github.com/f-lab-edu/money-gate/wiki/Naver-Cloud-%EB%B0%B0%ED%8F%AC-%EC%84%A4%EA%B3%84)
 
-<!--# 에러사항 핸들링
-- [이것저것 추가예정]-->
+# 에러사항 핸들링
+- [Jmeter 에서 발생하는 간헐적 Socket closed, Non HTTP response code](https://github.com/f-lab-edu/money-gate/wiki/Jmeter-%EC%97%90%EC%84%9C-%EB%B0%9C%EC%83%9D%ED%95%98%EB%8A%94-%EA%B0%84%ED%97%90%EC%A0%81-Socket-closed,-Non-HTTP-response-code)
 
 <details>
 <summary><h1>API 명세서</h1></summary>  
