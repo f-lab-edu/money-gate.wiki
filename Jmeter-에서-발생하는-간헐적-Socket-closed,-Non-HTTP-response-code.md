@@ -1,8 +1,11 @@
 # 문제상황
 부하 테스트를 Jmeter로 하는 도중 3가지의 오류를 접하게 됐습니다.  
-1. Socket closed  
-2. Non Http response code
-3. Connection reset by peer  
+1. Socket closed   
+2. Non Http response code   
+3. Connection reset by peer   
+<img width="400" alt="image" src="https://github.com/user-attachments/assets/3c4d7d42-855e-48ea-8a5a-65bd957f442b">  
+<img width="400" alt="image" src="https://github.com/user-attachments/assets/07a844c6-258d-44a5-ba4d-5843cf31247f">   
+<img width="400" alt="image" src="https://github.com/user-attachments/assets/796664bf-7cdb-46c4-acfd-f48f2889c819">  
 
 ### 1. Socket closed  
 **원인** : 서버 과부하로 Connection을 유지할 수 없다고 판단하여 서버측에서 강제로 닫습니다.   
