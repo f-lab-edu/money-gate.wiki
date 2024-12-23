@@ -35,7 +35,7 @@
 # 🚨에러사항 핸들링🚨
 - [Jmeter 부하테스트시 발생하는 Socket closed, Non HTTP response code](https://github.com/f-lab-edu/money-gate/wiki/Jmeter-%EB%B6%80%ED%95%98%ED%85%8C%EC%8A%A4%ED%8A%B8%EC%8B%9C-%EB%B0%9C%EC%83%9D%ED%95%98%EB%8A%94-Socket-closed,-Non-HTTP-response-code)  
 - [SpringBoot3.x 를 지원하지 않는 NCP Pinpoint Cloud](https://github.com/f-lab-edu/money-gate/wiki/SpringBoot3.x-%EB%A5%BC-%EC%A7%80%EC%9B%90%ED%95%98%EC%A7%80-%EC%95%8A%EB%8A%94-NCP-Pinpoint-Cloud)
-- [NCP 가이드에 나오지 않았던 SourceDeploy Agent 설치 오류 발견 및 보고](https://github.com/f-lab-edu/money-gate/wiki/NCP-%EA%B0%80%EC%9D%B4%EB%93%9C%EC%97%90-%EB%82%98%EC%98%A4%EC%A7%80-%EC%95%8A%EC%95%98%EB%8D%98-SourceDeploy-Agent-%EC%84%A4%EC%B9%98-%EC%98%A4%EB%A5%98-%EB%B0%9C%EA%B2%AC-%EB%B0%8F-%EB%B3%B4%EA%B3%A0) 
+- [NCP 가이드에 나오지 않았던 SourceDeploy Agent 설치 오류 발견 및 네이버에 보고](https://github.com/f-lab-edu/money-gate/wiki/NCP-%EA%B0%80%EC%9D%B4%EB%93%9C%EC%97%90-%EB%82%98%EC%98%A4%EC%A7%80-%EC%95%8A%EC%95%98%EB%8D%98-SourceDeploy-Agent-%EC%84%A4%EC%B9%98-%EC%98%A4%EB%A5%98-%EB%B0%9C%EA%B2%AC-%EB%B0%8F-%EB%B3%B4%EA%B3%A0) 
 
 <details>
 <summary><h1>API 명세서</h1></summary>  
