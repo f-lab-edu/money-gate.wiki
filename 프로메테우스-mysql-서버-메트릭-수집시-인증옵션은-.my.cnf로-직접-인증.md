@@ -20,3 +20,5 @@
     static_configs:
       - targets: ["127.0.0.1:9104"]
 ```
+3. mysql 메트릭을 grafana 보드에 노출시킵니다  
+[14057 아이디값의 대시보드를 사용합니다.](https://grafana.com/grafana/dashboards/14057-mysql/)
