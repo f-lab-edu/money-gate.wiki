@@ -33,8 +33,8 @@
 - [NaverCloud 배포 설계](https://github.com/f-lab-edu/money-gate/wiki/Naver-Cloud-%EB%B0%B0%ED%8F%AC-%EC%84%A4%EA%B3%84)
 
 # 에러사항 핸들링
-- [Jmeter 부하테스트시 발생하는 Socket closed, Non HTTP response code](https://github.com/f-lab-edu/money-gate/wiki/Jmeter-%EB%B6%80%ED%95%98%ED%85%8C%EC%8A%A4%ED%8A%B8%EC%8B%9C-%EB%B0%9C%EC%83%9D%ED%95%98%EB%8A%94-Socket-closed,-Non-HTTP-response-code)
--[SpringBoot3.x 를 지원하지 않는 NCP Pinpoint Cloud](https://github.com/f-lab-edu/money-gate/wiki/SpringBoot3.x-%EB%A5%BC-%EC%A7%80%EC%9B%90%ED%95%98%EC%A7%80-%EC%95%8A%EB%8A%94-NCP-Pinpoint-Cloud)
+- [Jmeter 부하테스트시 발생하는 Socket closed, Non HTTP response code](https://github.com/f-lab-edu/money-gate/wiki/Jmeter-%EB%B6%80%ED%95%98%ED%85%8C%EC%8A%A4%ED%8A%B8%EC%8B%9C-%EB%B0%9C%EC%83%9D%ED%95%98%EB%8A%94-Socket-closed,-Non-HTTP-response-code)  
+- [SpringBoot3.x 를 지원하지 않는 NCP Pinpoint Cloud](https://github.com/f-lab-edu/money-gate/wiki/SpringBoot3.x-%EB%A5%BC-%EC%A7%80%EC%9B%90%ED%95%98%EC%A7%80-%EC%95%8A%EB%8A%94-NCP-Pinpoint-Cloud)
 
 <details>
 <summary><h1>API 명세서</h1></summary>  
